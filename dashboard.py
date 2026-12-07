@@ -66,6 +66,8 @@ filtered_df = df[df["inclusion_score"] >= min_inclusion]
 if selected_tract != "All":
     filtered_df = filtered_df[filtered_df["census_tract"] == selected_tract]
 
+
+
 # Layout
 col1, col2 = st.columns(2)
 with col1:

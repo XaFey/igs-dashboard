@@ -86,3 +86,20 @@ async def get_tracts(current_user: str = Depends(get_current_user), db: Session 
             "community_score": t.community_score
         } for t in tracts
     ]
+
+@app.get("/tracts/{census_tract}", response_model=CensusTractModel)
+async def one_tract(census_tract: str, user: str = Depends(get_current_user), db: Session = Depends(get_db)):
+    t = db.query(CensusTract).filter(CensusTract.census_tract == nh3.clean(census_tract)).first()
+    if not t:
+        raise HTTPException(status_code=404, detail="Tract not found")
+    return {
+        "census_tract": nh3.clean(t.census_tract),
+        "inclusion_score": t.inclusion_score,
+        "growth_score": t.growth_score,
+        "economy_score": t.economy_score,
+        "community_score": t.community_score,
+    }
+
+@app.get("/users/me")
+async def users_auth(current_user: str = Depends(get_current_user)):
+    return {"username": current_user}
